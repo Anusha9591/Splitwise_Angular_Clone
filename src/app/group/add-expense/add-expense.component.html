@@ -1,0 +1,49 @@
+<div class="add-expense-card">
+  <h3>Add Expense</h3>
+
+  <!-- Description -->
+  <input
+    type="text"
+    placeholder="Description"
+    [(ngModel)]="description"
+    name="description"
+  />
+
+  <!-- Amount -->
+  <input
+    type="number"
+    placeholder="Amount"
+    [(ngModel)]="amount"
+    name="amount"
+  />
+
+  <!-- Paid By -->
+  <select
+    [(ngModel)]="paidBy"
+    name="paidBy"
+    (ngModelChange)="onPaidByChange($event)"
+  >
+    <option value="">Select payer</option>
+
+    <option *ngFor="let m of members" [value]="m.memberId">
+      {{ m.username }}
+    </option>
+  </select>
+
+  <!-- Participants -->
+  <div class="participants">
+    <label *ngFor="let m of members">
+      <input
+        type="checkbox"
+        [value]="m.memberId"
+        (change)="toggleParticipant(m.memberId, $event)"
+      />
+      {{ m.username }}
+    </label>
+  </div>
+  <div *ngFor="let m of members">
+    {{ m | json }}
+  </div>
+  <!-- Submit -->
+  <button (click)="addExpense()">Add Expense</button>
+</div>

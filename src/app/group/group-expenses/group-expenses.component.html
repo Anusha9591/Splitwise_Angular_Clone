@@ -1,0 +1,26 @@
+<div class="expenses-card">
+  <h3 class="title">Expenses</h3>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">Loading expenses...</div>
+
+  <!-- EMPTY -->
+  <div *ngIf="!loading && expenses.length === 0" class="empty">
+    No expenses yet. Start by adding one.
+  </div>
+
+  <!-- LIST -->
+  <div *ngIf="!loading && expenses.length > 0">
+    <div class="expense" *ngFor="let e of expenses">
+      <div class="left">
+        <div class="desc">
+          {{ e.description }}
+        </div>
+
+        <div class="meta">Paid by {{ e.paidBy }}</div>
+      </div>
+
+      <div class="right">₹{{ e.amount }}</div>
+    </div>
+  </div>
+</div>

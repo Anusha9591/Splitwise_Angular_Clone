@@ -1,0 +1,68 @@
+<div class="sidebar">
+  <!-- PROFILE -->
+  <div class="profile">
+    <div class="avatar">
+      <mat-icon>person</mat-icon>
+    </div>
+
+    <div class="profile-info">
+      <div class="name">User</div>
+      <div class="email">user@email.com</div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- NAV -->
+  <div class="nav">
+    <a routerLink="/dashboard">
+      <mat-icon>dashboard</mat-icon>
+      Dashboard
+    </a>
+
+    <a routerLink="/expense/new">
+      <mat-icon>add_circle_outline</mat-icon>
+      Add Expense
+    </a>
+
+    <a routerLink="/friends">
+      <mat-icon>group</mat-icon>
+      Friends
+    </a>
+
+    <a routerLink="/activity">
+      <mat-icon>insights</mat-icon>
+      Activity
+    </a>
+  </div>
+
+  <hr />
+
+  <!-- GROUPS -->
+  <div class="group-section">
+    <div class="header">
+      <span>Groups</span>
+      <button (click)="toggleCreateBox()">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+
+    <!-- CREATE -->
+    <div class="create-box" *ngIf="showCreateBox">
+      <input [(ngModel)]="newGroupName" placeholder="Group name" />
+      <button (click)="createGroup()">Create</button>
+    </div>
+
+    <!-- LIST -->
+    <div class="group-list">
+      <div
+        class="group-item"
+        *ngFor="let g of groups"
+        (click)="openGroup(g.groupId)"
+      >
+        <mat-icon>folder</mat-icon>
+        <span>{{ g.groupName }}</span>
+      </div>
+    </div>
+  </div>
+</div>

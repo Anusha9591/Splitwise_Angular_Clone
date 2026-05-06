@@ -1,0 +1,64 @@
+<div class="container">
+  <div class="card">
+    <h2>Create Account</h2>
+    <p class="subtitle">Split expenses with friends effortlessly</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <!-- Username -->
+      <div class="floating-group">
+        <input type="text" formControlName="username" required />
+        <label>Username</label>
+        <span *ngIf="isInvalid('username')">Username is required</span>
+      </div>
+
+      <!-- Email -->
+      <div class="floating-group">
+        <input type="email" formControlName="email" required />
+        <label>Email</label>
+        <span *ngIf="isInvalid('email')">Enter valid email</span>
+      </div>
+
+      <!-- Phone -->
+      <div class="row">
+        <div class="floating-group country">
+          <input type="text" formControlName="countryCode" required />
+          <label>+91</label>
+        </div>
+
+        <div class="floating-group phone">
+          <input type="text" formControlName="phoneNumber" required />
+          <label>Phone</label>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="floating-group password">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          required
+        />
+        <label>Password</label>
+
+        <button type="button" class="eye" (click)="togglePassword()">
+          <mat-icon>{{
+            showPassword ? "visibility_off" : "visibility"
+          }}</mat-icon>
+        </button>
+
+        <span *ngIf="isInvalid('password')">Min 8 characters</span>
+      </div>
+
+      <!-- Button -->
+      <button type="submit" [disabled]="loading || registerForm.invalid">
+        <span *ngIf="!loading">Create Account</span>
+        <span *ngIf="loading" class="loader"></span>
+      </button>
+    </form>
+
+    <!-- Toast -->
+    <div class="toast" *ngIf="message">
+      {{ message }}
+    </div>
+  </div>
+</div>

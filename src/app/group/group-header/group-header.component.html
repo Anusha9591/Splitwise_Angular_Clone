@@ -1,0 +1,22 @@
+<div class="header-card">
+  <div class="left">
+    <h2 class="group-name">
+      {{ group?.groupName || "Loading..." }}
+    </h2>
+
+    <div class="members-info">
+      {{ group?.groupMembers?.length || 0 }} members
+    </div>
+  </div>
+
+  <div class="right">
+    <button class="refresh-btn" (click)="onRefresh()">Refresh</button>
+  </div>
+
+  <div class="group-actions">
+    <!-- ADMIN -->
+    <button *ngIf="isAdmin" (click)="deleteGroup()">Delete Group</button>
+
+    <button *ngIf="!isAdmin" (click)="leaveGroup()">Leave Group</button>
+  </div>
+</div>

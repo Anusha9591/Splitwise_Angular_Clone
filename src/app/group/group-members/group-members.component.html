@@ -1,0 +1,42 @@
+<div class="member-section">
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input
+      #searchInput
+      type="text"
+      placeholder="Search users to add..."
+      [(ngModel)]="searchQuery"
+      (input)="onSearchChange()"
+    />
+
+    <!-- DROPDOWN -->
+    <div class="dropdown" *ngIf="showDropdown">
+      <div
+        class="item"
+        *ngFor="let user of searchResults"
+        (click)="addMember(user)"
+      >
+        <div class="name">{{ user.username }}</div>
+        <div class="email">{{ user.email }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMBERS -->
+  <div class="members">
+    <div *ngFor="let m of members" class="member">
+      <div>
+        {{ m.username }}
+
+        <span *ngIf="m.memberId === ownerId" class="admin-badge"> Admin </span>
+      </div>
+
+      <button
+        *ngIf="m.memberId !== ownerId"
+        (click)="removeMember(m.groupMemberId)"
+      >
+        Remove
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,148 @@
+/* .dashboard {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+
+.summary {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+
+  border: 1px solid #e6e6e6;
+
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.group-card {
+  background: white;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  border: 1px solid #e6e6e6;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.group-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.group-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.group-meta {
+  font-size: 12px;
+  color: gray;
+} */
+
+.dashboard {
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  background: #f7faf8;
+  min-height: 100vh;
+}
+
+/* TITLE */
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2f3b33;
+  margin-bottom: 16px;
+}
+
+/* LOADING */
+.loading {
+  color: #777;
+  font-size: 14px;
+}
+
+/* GRID */
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* CARD */
+.group-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px;
+
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.group-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* AVATAR */
+.avatar {
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #dff3e6, #cdebd9);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 600;
+  color: #1f6b3a;
+}
+
+/* TEXT */
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-weight: 600;
+  color: #2f3b33;
+}
+
+.sub {
+  font-size: 12px;
+  color: #777;
+}

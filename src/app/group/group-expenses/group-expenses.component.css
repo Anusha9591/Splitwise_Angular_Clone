@@ -1,0 +1,46 @@
+.expenses-card {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.title {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+/* LOADING */
+.loading {
+  font-size: 13px;
+  color: gray;
+}
+
+/* EMPTY */
+.empty {
+  font-size: 13px;
+  color: gray;
+  text-align: center;
+  padding: 10px;
+}
+
+/* EXPENSE ROW */
+.expense {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.desc {
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 12px;
+  color: gray;
+}
+
+.right {
+  font-weight: bold;
+}

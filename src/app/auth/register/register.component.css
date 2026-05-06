@@ -1,0 +1,203 @@
+/* ===== Background ===== */
+.container {
+  height: 100vh;
+  background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+}
+
+/* ===== Card ===== */
+.card {
+  background: #ffffff;
+  padding: 40px;
+  width: 400px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+/* ===== Floating Input ===== */
+.floating-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.floating-group input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+  box-sizing: border-box;
+}
+
+.floating-group input:focus {
+  border-color: #22c55e;
+}
+
+/* Floating label */
+.floating-group label {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  color: #9ca3af;
+  font-size: 14px;
+  transition: 0.2s;
+  background: white;
+  padding: 0 4px;
+  pointer-events: none;
+}
+
+/* Label animation */
+.floating-group input:focus + label,
+.floating-group input:not(:placeholder-shown) + label {
+  top: -8px;
+  font-size: 12px;
+  color: #22c55e;
+}
+
+/* ===== Error Text ===== */
+.floating-group span {
+  color: red;
+  font-size: 12px;
+  display: block;
+  text-align: left;
+  margin-top: 5px;
+}
+
+/* ===== Phone Row ===== */
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.country {
+  width: 30%;
+}
+
+.phone {
+  width: 70%;
+}
+
+/* ===== PASSWORD FIELD FIX ===== */
+.floating-group.password {
+  position: relative;
+}
+
+/* 👇 KEY FIX: space for eye */
+.floating-group.password input {
+  padding: 14px 45px 14px 14px;
+}
+
+/* 👁 Eye Button */
+.eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  z-index: 2;
+}
+
+/* 👇 Prevent blocking typing */
+.eye mat-icon {
+  pointer-events: none;
+  font-size: 20px;
+  color: #6b7280;
+}
+
+.eye:hover mat-icon {
+  color: #111827;
+}
+
+/* Remove weird focus/hover effects */
+.eye:focus {
+  outline: none;
+}
+
+/* ===== Button ===== */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #22c55e;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #16a34a;
+}
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* ===== Loader ===== */
+.loader {
+  border: 3px solid white;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== Toast ===== */
+.toast {
+  margin-top: 15px;
+  background: #111827;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}

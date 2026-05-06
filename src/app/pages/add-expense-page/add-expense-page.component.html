@@ -1,0 +1,9 @@
+<div class="page">
+  <h2>Add Expense</h2>
+
+  <app-add-expense
+    [groupId]="groupId"
+    [members]="members"
+    (refresh)="refreshAfterAdd()"
+  ></app-add-expense>
+</div>

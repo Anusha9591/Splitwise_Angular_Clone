@@ -1,0 +1,52 @@
+<!-- <div class="dashboard">
+  
+  <div class="summary">
+    <div class="card">
+      <h3>{{ summary.totalGroups }}</h3>
+      <p>Groups</p>
+    </div>
+  </div>
+
+
+  <h2>Your Groups</h2>
+
+  <div class="group-grid">
+    <div
+      class="group-card"
+      *ngFor="let g of groups"
+      (click)="openGroup(g.groupId)"
+    >
+      <div class="group-title">{{ g.groupName }}</div>
+
+      <div class="group-meta">{{ g.members?.length || 0 }} members</div>
+    </div>
+  </div>
+</div> -->
+
+<div class="dashboard">
+  <h2 class="title">Your Groups</h2>
+
+  <div *ngIf="loading" class="loading">Loading groups...</div>
+
+  <div class="group-grid">
+    <div
+      class="group-card"
+      *ngFor="let g of groups"
+      (click)="openGroup(g.groupId)"
+    >
+      <!-- Avatar -->
+      <div class="avatar">
+        {{ g.groupName?.charAt(0) || "G" }}
+      </div>
+
+      <!-- Info -->
+      <div class="info">
+        <div class="name">
+          {{ g.groupName }}
+        </div>
+
+        <div class="sub">{{ g.members?.length || 0 }} members</div>
+      </div>
+    </div>
+  </div>
+</div>

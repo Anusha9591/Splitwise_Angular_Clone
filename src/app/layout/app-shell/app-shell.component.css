@@ -1,0 +1,11 @@
+.app-shell {
+  display: flex;
+  height: 100vh;
+  background: #f6f7fb;
+}
+
+.main {
+  flex: 1;
+  overflow: auto;
+  padding: 0;
+}

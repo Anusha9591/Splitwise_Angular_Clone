@@ -1,0 +1,62 @@
+<div class="group-page">
+  <app-group-header [group]="group" (refresh)="loadGroup()"></app-group-header>
+
+  <app-group-members
+    [groupId]="groupId"
+    [members]="members"
+    [ownerId]="group?.ownerId"
+    (refresh)="loadGroup()"
+  ></app-group-members>
+
+  <div class="group-nav">
+    <button
+      [class.active]="activeTab === 'expenses'"
+      (click)="setTab('expenses')"
+    >
+      Expenses
+    </button>
+
+    <button
+      [class.active]="activeTab === 'balances'"
+      (click)="setTab('balances')"
+    >
+      Balances
+    </button>
+
+    <button [class.active]="activeTab === 'settle'" (click)="setTab('settle')">
+      Settle
+    </button>
+
+    <button
+      [class.active]="activeTab === 'reports'"
+      (click)="setTab('reports')"
+    >
+      Reports
+    </button>
+  </div>
+  <!-- EXPENSE TAB -->
+  <app-group-expenses
+    *ngIf="activeTab === 'expenses'"
+    [groupId]="groupId"
+    #expenseComp
+  ></app-group-expenses>
+
+  <!-- TEMP PLACEHOLDERS -->
+  <div *ngIf="activeTab === 'balances'">Balances coming soon...</div>
+  <div *ngIf="activeTab === 'settle'">Settle coming soon...</div>
+  <div *ngIf="activeTab === 'reports'">Reports coming soon...</div>
+  <!-- <app-add-expense
+    [groupId]="groupId"
+    (refresh)="expenseComp.loadExpenses()"
+  ></app-add-expense> -->
+
+  <!-- <app-add-expense
+    [groupId]="groupId"
+    [members]="members"
+    (refresh)="loadExpenses()"
+  ></app-add-expense> -->
+
+  <button class="fab-add-expense" (click)="goToAddExpense()">
+    + Add Expense
+  </button>
+</div>
