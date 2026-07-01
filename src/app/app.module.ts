@@ -31,6 +31,13 @@ import { GroupMembersComponent } from './group/group-members/group-members.compo
 import { GroupExpensesComponent } from './group/group-expenses/group-expenses.component';
 import { AddExpenseComponent } from './group/add-expense/add-expense.component';
 import { AddExpensePageComponent } from './pages/add-expense-page/add-expense-page.component';
+import { SplitOptionsComponent } from './group/split-options/split-options.component';
+import { ExpenseDetailComponent } from './group/expense-detail/expense-detail.component';
+import { GroupBalancesComponent } from './group/group-balances/group-balances.component';
+import { GroupSettleComponent } from './group/group-settle/group-settle.component';
+import { AddExpenseModalComponent } from './group/add-expense-modal/add-expense-modal.component';
+import { GroupReportsComponent } from './group/group-reports/group-reports.component';
+import { DashboardStatsComponent } from './dashboard/dashboard-stats/dashboard-stats.component';
 
 @NgModule({
   declarations: [
@@ -54,6 +61,13 @@ import { AddExpensePageComponent } from './pages/add-expense-page/add-expense-pa
     GroupExpensesComponent,
     AddExpenseComponent,
     AddExpensePageComponent,
+    SplitOptionsComponent,
+    ExpenseDetailComponent,
+    GroupBalancesComponent,
+    GroupSettleComponent,
+    AddExpenseModalComponent,
+    GroupReportsComponent,
+    DashboardStatsComponent,
   ],
   imports: [
     BrowserModule,

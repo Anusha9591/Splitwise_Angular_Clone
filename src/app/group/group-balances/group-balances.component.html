@@ -1,0 +1,104 @@
+<!-- <div class="history-page">
+ 
+
+  <div *ngIf="loading" class="loading">Loading activity...</div>
+
+
+  <div *ngIf="!loading && history.length === 0" class="empty">
+    No settlements yet
+  </div>
+
+ 
+
+  <div *ngIf="!loading && history.length > 0">
+    <div class="history-card" *ngFor="let h of history">
+      <div class="avatar">
+        {{ h.fromUserName?.charAt(0) || "U" }}
+      </div>
+
+      <div class="content">
+        <div class="title">
+          <span class="name">{{ h.fromUserName }}</span>
+          settled up with
+          <span class="name">{{ h.toUserName }}</span>
+        </div>
+
+        <div class="amount">₹{{ h.amount | number: "1.0-2" }}</div>
+
+        <div class="time">
+          {{ h.settledAt | date: "MMM d, h:mm a" }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="activity-page">
+  <!-- LOADING -->
+
+  <div *ngIf="loading" class="loading">Loading activity...</div>
+
+  <!-- EMPTY -->
+
+  <div *ngIf="!loading && activity.length === 0" class="empty">
+    No activity yet
+  </div>
+
+  <!-- ACTIVITY FEED -->
+
+  <div *ngIf="!loading && activity.length > 0">
+    <div class="activity-card" *ngFor="let item of activity">
+      <!-- ICON -->
+
+      <div class="avatar">
+        {{
+          item.type === "EXPENSE"
+            ? item.payerName?.charAt(0)
+            : item.fromUserName?.charAt(0)
+        }}
+      </div>
+
+      <!-- CONTENT -->
+
+      <div class="content">
+        <!-- EXPENSE -->
+
+        <ng-container *ngIf="item.type === 'EXPENSE'">
+          <div class="title">
+            {{ item.title }}
+          </div>
+
+          <div class="subtitle">
+            <span class="name">
+              {{ item.payerName }}
+            </span>
+
+            paid
+
+            <span class="amount"> ₹{{ item.amount | number: "1.2-2" }} </span>
+          </div>
+
+          <div class="meta">Split among {{ item.participantCount }} people</div>
+        </ng-container>
+
+        <!-- SETTLEMENT -->
+
+        <ng-container *ngIf="item.type === 'SETTLEMENT'">
+          <div class="title">
+            {{ item.fromUserName }}
+            settled with
+            {{ item.toUserName }}
+          </div>
+
+          <div class="subtitle">₹{{ item.amount | number: "1.2-2" }}</div>
+        </ng-container>
+
+        <!-- TIME -->
+
+        <div class="time">
+          {{ item.createdAt | date: "MMM d, h:mm a" }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,49 +1,151 @@
-<div class="add-expense-card">
-  <h3>Add Expense</h3>
+<!-- <div class="expense-page">
 
-  <!-- Description -->
-  <input
-    type="text"
-    placeholder="Description"
-    [(ngModel)]="description"
-    name="description"
-  />
+  <div class="topbar">
+    <button class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
 
-  <!-- Amount -->
-  <input
-    type="number"
-    placeholder="Amount"
-    [(ngModel)]="amount"
-    name="amount"
-  />
+    <div class="title">Add Expense</div>
+  </div>
 
-  <!-- Paid By -->
-  <select
-    [(ngModel)]="paidBy"
-    name="paidBy"
-    (ngModelChange)="onPaidByChange($event)"
-  >
-    <option value="">Select payer</option>
 
-    <option *ngFor="let m of members" [value]="m.memberId">
-      {{ m.username }}
-    </option>
-  </select>
+  <div class="expense-card">
+  
+    <div class="desc-row">
+      <div class="icon-box">
+        <mat-icon>receipt_long</mat-icon>
+      </div>
 
-  <!-- Participants -->
-  <div class="participants">
-    <label *ngFor="let m of members">
       <input
-        type="checkbox"
-        [value]="m.memberId"
-        (change)="toggleParticipant(m.memberId, $event)"
+        type="text"
+        placeholder="Enter a description"
+        [(ngModel)]="description"
       />
-      {{ m.username }}
-    </label>
+    </div>
+
+  
+    <div class="amount-row">
+      <span class="rupee">₹</span>
+
+      <input type="number" placeholder="0" [(ngModel)]="amount" />
+    </div>
+
+
+    <div class="split-row">
+      <span>Paid by</span>
+
+
+      <select
+        class="payer-dropdown"
+        [(ngModel)]="paidBy"
+        (ngModelChange)="onPayerSelected($event)"
+      >
+        <option value="">Select payer</option>
+
+        <option *ngFor="let m of members" [value]="m.memberId">
+          {{ m.username }}
+        </option>
+      </select>
+
+      <span>and split</span>
+
+      <button class="link-btn" (click)="goToSplitOptions()">
+        {{
+          splitType === "EQUAL"
+            ? "equally"
+            : splitType === "EXACT"
+              ? "unequally"
+              : "by percentage"
+        }}
+      </button>
+    </div>
+
+ 
+
+    
+
+    <button type="button" class="save-btn" (click)="addExpense()">Save</button>
   </div>
-  <div *ngFor="let m of members">
-    {{ m | json }}
+</div> -->
+
+<div class="expense-page">
+  <!-- TOP -->
+  <div class="topbar">
+    <button class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <div class="title">Add Expense</div>
   </div>
-  <!-- Submit -->
-  <button (click)="addExpense()">Add Expense</button>
+
+  <!-- CARD -->
+  <div class="expense-card">
+    <!-- DESCRIPTION -->
+    <div class="desc-row">
+      <div class="icon-box">
+        <mat-icon>receipt_long</mat-icon>
+      </div>
+
+      <input
+        type="text"
+        placeholder="Enter a description"
+        [(ngModel)]="description"
+      />
+    </div>
+
+    <div class="error-text" *ngIf="descriptionError">
+      {{ descriptionError }}
+    </div>
+
+    <!-- AMOUNT -->
+    <div class="amount-row">
+      <span class="rupee">₹</span>
+
+      <input type="number" placeholder="0" [(ngModel)]="amount" />
+    </div>
+
+    <div class="error-text" *ngIf="amountError">
+      {{ amountError }}
+    </div>
+
+    <!-- PAID BY -->
+    <div class="split-row">
+      <span>Paid by</span>
+
+      <select
+        class="payer-dropdown"
+        [(ngModel)]="paidBy"
+        (ngModelChange)="onPayerSelected($event)"
+      >
+        <option value="">Select payer</option>
+
+        <option *ngFor="let m of members" [value]="m.memberId">
+          {{ m.username }}
+        </option>
+      </select>
+      <!-- <div *ngFor="let m of members">{{ m | json }}</div> -->
+      <span>and split</span>
+
+      <button class="link-btn" (click)="goToSplitOptions()">
+        {{
+          splitType === "EQUAL"
+            ? "equally"
+            : splitType === "EXACT"
+              ? "unequally"
+              : "by percentage"
+        }}
+      </button>
+    </div>
+
+    <div class="error-text" *ngIf="payerError">
+      {{ payerError }}
+    </div>
+
+    <div class="error-text" *ngIf="splitError">
+      {{ splitError }}
+    </div>
+
+    <!-- SAVE -->
+    <button type="button" class="save-btn" (click)="addExpense()">Save</button>
+  </div>
 </div>

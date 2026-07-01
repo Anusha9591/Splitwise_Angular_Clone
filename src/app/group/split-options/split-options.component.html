@@ -1,0 +1,125 @@
+<div class="split-page">
+  <!-- TOP -->
+  <div class="topbar">
+    <button class="back-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <div class="title">Adjust Split</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button [class.active]="activeTab === 'equal'" (click)="setTab('equal')">
+      Equally
+    </button>
+
+    <button
+      [class.active]="activeTab === 'unequal'"
+      (click)="setTab('unequal')"
+    >
+      Unequally
+    </button>
+
+    <button
+      [class.active]="activeTab === 'percentage'"
+      (click)="setTab('percentage')"
+    >
+      Percentage
+    </button>
+  </div>
+
+  <!-- ===================================== -->
+  <!-- EQUAL -->
+  <!-- ===================================== -->
+
+  <div *ngIf="activeTab === 'equal'">
+    <div class="member-row" *ngFor="let m of members">
+      <div class="left">
+        <input
+          type="checkbox"
+          [checked]="includedMembers.includes(m.memberId)"
+          (change)="toggleEqualMember(m.memberId, $event)"
+        />
+
+        <span>{{ m.username }}</span>
+      </div>
+
+      <div class="right">₹{{ getEqualAmount() | number: "1.0-2" }}</div>
+    </div>
+
+    <!-- ERROR -->
+    <div class="validation-error" *ngIf="equalError">
+      {{ equalError }}
+    </div>
+  </div>
+
+  <!-- ===================================== -->
+  <!-- UNEQUAL -->
+  <!-- ===================================== -->
+
+  <div *ngIf="activeTab === 'unequal'">
+    <div class="member-row" *ngFor="let m of members">
+      <span>{{ m.username }}</span>
+
+      <input
+        type="number"
+        placeholder="Amount"
+        [value]="unequalSplits[m.memberId] || ''"
+        (input)="updateUnequal(m.memberId, $event.target.value)"
+      />
+    </div>
+
+    <div class="split-summary">Total Entered: ₹{{ getUnequalTotal() }}</div>
+
+    <div
+      class="split-error"
+      *ngIf="getUnequalTotal() !== totalAmount && getUnequalTotal() > 0"
+    >
+      Remaining: ₹{{ totalAmount - getUnequalTotal() }}
+    </div>
+
+    <!-- ERROR -->
+    <div class="validation-error" *ngIf="unequalError">
+      {{ unequalError }}
+    </div>
+  </div>
+
+  <!-- ===================================== -->
+  <!-- PERCENTAGE -->
+  <!-- ===================================== -->
+
+  <div *ngIf="activeTab === 'percentage'">
+    <div class="member-row" *ngFor="let m of members">
+      <span>{{ m.username }}</span>
+
+      <input
+        type="number"
+        placeholder="%"
+        [value]="percentageSplits[m.memberId] || ''"
+        (input)="updatePercentage(m.memberId, $event.target.value)"
+      />
+    </div>
+
+    <div class="percentage-total">
+      Total:
+      {{ getTotalPercentage() }}%
+    </div>
+
+    <div
+      class="split-error"
+      *ngIf="getTotalPercentage() !== 100 && getTotalPercentage() > 0"
+    >
+      Remaining:
+      {{ 100 - getTotalPercentage() }}%
+    </div>
+
+    <!-- ERROR -->
+    <div class="validation-error" *ngIf="percentageError">
+      {{ percentageError }}
+    </div>
+  </div>
+
+  <!-- SAVE -->
+  <button class="save-btn" (click)="saveSplit()">Save Split</button>
+</div>

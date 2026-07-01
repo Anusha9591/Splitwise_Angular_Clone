@@ -1,0 +1,83 @@
+.split-page {
+  max-width: 500px;
+  margin: auto;
+  padding: 16px;
+  background: #f6f7fb;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tabs button {
+  flex: 1;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  background: white;
+  font-weight: 600;
+}
+
+.tabs button.active {
+  background: #16a34a;
+  color: white;
+}
+
+.member-row {
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.member-row input[type="number"] {
+  width: 120px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.save-btn {
+  width: 100%;
+  margin-top: 30px;
+  border: none;
+  padding: 16px;
+  border-radius: 14px;
+  background: #16a34a;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}

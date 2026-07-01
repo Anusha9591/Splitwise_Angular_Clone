@@ -9,6 +9,29 @@
   ></app-group-members>
 
   <div class="group-nav">
+    <!-- <button
+      [class.active]="activeTab === 'expenses'"
+      (click)="setTab('expenses')"
+    >
+      Expenses
+    </button> -->
+
+    <!-- <button
+      [class.active]="activeTab === 'balances'"
+      (click)="setTab('balances')"
+    >
+      Balances
+    </button> -->
+    <!-- <button
+      [class.active]="activeTab === 'activity'"
+      (click)="setTab('activity')"
+    >
+      Activity
+    </button>
+
+    <button [class.active]="activeTab === 'settle'" (click)="setTab('settle')">
+      Settle
+    </button> -->
     <button
       [class.active]="activeTab === 'expenses'"
       (click)="setTab('expenses')"
@@ -16,17 +39,16 @@
       Expenses
     </button>
 
-    <button
-      [class.active]="activeTab === 'balances'"
-      (click)="setTab('balances')"
-    >
+    <button [class.active]="activeTab === 'settle'" (click)="setTab('settle')">
       Balances
     </button>
 
-    <button [class.active]="activeTab === 'settle'" (click)="setTab('settle')">
-      Settle
+    <button
+      [class.active]="activeTab === 'activity'"
+      (click)="setTab('activity')"
+    >
+      Activity
     </button>
-
     <button
       [class.active]="activeTab === 'reports'"
       (click)="setTab('reports')"
@@ -38,13 +60,21 @@
   <app-group-expenses
     *ngIf="activeTab === 'expenses'"
     [groupId]="groupId"
-    #expenseComp
   ></app-group-expenses>
 
-  <!-- TEMP PLACEHOLDERS -->
-  <div *ngIf="activeTab === 'balances'">Balances coming soon...</div>
-  <div *ngIf="activeTab === 'settle'">Settle coming soon...</div>
-  <div *ngIf="activeTab === 'reports'">Reports coming soon...</div>
+  <app-group-settle
+    *ngIf="activeTab === 'settle'"
+    [groupId]="groupId"
+  ></app-group-settle>
+
+  <app-group-balances
+    *ngIf="activeTab === 'activity'"
+    [groupId]="groupId"
+  ></app-group-balances>
+  <app-group-reports
+    *ngIf="activeTab === 'reports'"
+    [groupId]="groupId"
+  ></app-group-reports>
   <!-- <app-add-expense
     [groupId]="groupId"
     (refresh)="expenseComp.loadExpenses()"
@@ -59,4 +89,16 @@
   <button class="fab-add-expense" (click)="goToAddExpense()">
     + Add Expense
   </button>
+
+  <!-- 
+  <button class="fab-add" (click)="openExpenseModal()">+ Add Expense</button>
+
+  <app-add-expense-modal
+    [groupId]="groupId"
+    [members]="members"
+    [visible]="showExpenseModal"
+    (closeModal)="showExpenseModal = false"
+    (refresh)="expenseComp.loadExpenses()"
+  ></app-add-expense-modal>
+</div> -->
 </div>

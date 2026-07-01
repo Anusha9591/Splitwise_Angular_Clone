@@ -20,7 +20,14 @@ export class AddExpensePageComponent implements OnInit {
     this.groupId = this.route.snapshot.paramMap.get('id')!;
 
     this.groupService.getMembers(this.groupId).subscribe((res: any) => {
-      this.members = res || [];
+      this.members = (res || []).map((m: any) => ({
+        groupMemberId: m.groupMemberId,
+        memberId: m.memberId,
+        username: m.username,
+        email: m.email,
+      }));
+
+      console.log('ADD EXPENSE MEMBERS 👉', this.members);
     });
   }
 

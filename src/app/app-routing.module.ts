@@ -12,6 +12,9 @@ import { RegisterComponent } from './auth/register/register.component';
 import { OAuthSuccessComponent } from './auth/oauth-success/oauth-success.component';
 import { AuthGuard } from './auth/auth.guard';
 import { AddExpensePageComponent } from './pages/add-expense-page/add-expense-page.component';
+import { SplitOptionsComponent } from './group/split-options/split-options.component';
+import { ExpenseDetailComponent } from './group/expense-detail/expense-detail.component';
+import { DashboardStatsComponent } from './dashboard/dashboard-stats/dashboard-stats.component';
 
 const routes: Routes = [
   // AUTH (NO LAYOUT)
@@ -31,18 +34,32 @@ const routes: Routes = [
 
       { path: 'group/:id', component: GroupDetailComponent },
 
-      { path: 'expense/new', component: ExpenseCreateComponent },
-
-      // (optional later)
-      { path: 'friends', component: FriendsComponent },
-      { path: 'activity', component: ActivityComponent },
       {
         path: 'group/:id/add-expense',
         component: AddExpensePageComponent,
       },
+
+      {
+        path: 'group/:id/split-options',
+        component: SplitOptionsComponent,
+      },
+      {
+        path: 'group/:groupId/expense/:expenseId',
+        component: ExpenseDetailComponent,
+      },
+
+      { path: 'expense/new', component: ExpenseCreateComponent },
+
+      { path: 'friends', component: FriendsComponent },
+
+      { path: 'activity', component: ActivityComponent },
+
+      {
+        path: 'statistics',
+        component: DashboardStatsComponent,
+      },
     ],
   },
-
   { path: '**', redirectTo: 'login' },
 ];
 

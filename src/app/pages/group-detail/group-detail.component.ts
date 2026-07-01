@@ -14,7 +14,10 @@ export class GroupDetailComponent implements OnInit {
   expenses: any[] = [];
   members: any[] = [];
   activeTab: string = 'expenses';
-
+  showExpenseModal = false;
+  searchText = '';
+  currentPage: number = 0;
+  pageSize: number = 5;
   constructor(
     private route: ActivatedRoute,
     private groupService: GroupService,
@@ -79,14 +82,37 @@ export class GroupDetailComponent implements OnInit {
       console.log('NORMALIZED MEMBERS 👉', this.members);
     });
   }
+  // loadExpenses() {
+  //   this.expenseService.getExpenses(this.groupId).subscribe({
+  //     next: (res: any) => (this.expenses = res || []),
+  //     error: () => (this.expenses = []),
+  //   });
+  // }
+
+  searchExpenses() {
+    this.currentPage = 0;
+    this.loadExpenses();
+  }
+
   loadExpenses() {
-    this.expenseService.getExpenses(this.groupId).subscribe({
-      next: (res: any) => (this.expenses = res || []),
-      error: () => (this.expenses = []),
-    });
+    this.expenseService
+      .getExpenses(
+        this.groupId,
+        this.currentPage,
+        this.pageSize,
+        this.searchText,
+      )
+      .subscribe({
+        next: (res: any) => (this.expenses = res || []),
+        error: () => (this.expenses = []),
+      });
   }
 
   refreshGroup() {
     this.loadGroup();
+  }
+
+  openExpenseModal() {
+    this.showExpenseModal = true;
   }
 }

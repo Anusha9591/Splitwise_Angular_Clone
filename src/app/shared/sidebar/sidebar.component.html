@@ -2,12 +2,12 @@
   <!-- PROFILE -->
   <div class="profile">
     <div class="avatar">
-      <mat-icon>person</mat-icon>
+      {{ userName.charAt(0).toUpperCase() }}
     </div>
 
     <div class="profile-info">
-      <div class="name">User</div>
-      <div class="email">user@email.com</div>
+      <div class="name">{{ userName }}</div>
+      <div class="email">{{ userEmail }}</div>
     </div>
   </div>
 
@@ -20,10 +20,10 @@
       Dashboard
     </a>
 
-    <a routerLink="/expense/new">
+    <!-- <a routerLink="/expense/new">
       <mat-icon>add_circle_outline</mat-icon>
       Add Expense
-    </a>
+    </a> -->
 
     <a routerLink="/friends">
       <mat-icon>group</mat-icon>
@@ -34,6 +34,8 @@
       <mat-icon>insights</mat-icon>
       Activity
     </a>
+
+    <a routerLink="/statistics"> Statistics </a>
   </div>
 
   <hr />

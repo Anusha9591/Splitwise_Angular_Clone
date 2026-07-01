@@ -1,26 +1,120 @@
-<div class="expenses-card">
-  <h3 class="title">Expenses</h3>
-
+<div class="expenses-wrapper">
   <!-- LOADING -->
   <div *ngIf="loading" class="loading">Loading expenses...</div>
 
   <!-- EMPTY -->
   <div *ngIf="!loading && expenses.length === 0" class="empty">
-    No expenses yet. Start by adding one.
+    No expenses yet
+  </div>
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Search expenses..."
+      [(ngModel)]="searchText"
+      (input)="searchExpenses()"
+    />
   </div>
 
-  <!-- LIST -->
+  <div class="expense-toolbar">
+    <div class="sort-group">
+      <button
+        [class.active]="sortBy === 'createdOn'"
+        (click)="sortBy = 'createdOn'; loadExpenses()"
+      >
+        Recent
+      </button>
+
+      <button
+        [class.active]="sortBy === 'amount'"
+        (click)="sortBy = 'amount'; loadExpenses()"
+      >
+        Amount
+      </button>
+    </div>
+
+    <div class="direction-group">
+      <button
+        [class.active]="direction === 'desc'"
+        (click)="direction = 'desc'; loadExpenses()"
+      >
+        ↓ Desc
+      </button>
+
+      <button
+        [class.active]="direction === 'asc'"
+        (click)="direction = 'asc'; loadExpenses()"
+      >
+        ↑ Asc
+      </button>
+    </div>
+  </div>
+
+  <!-- EXPENSES -->
   <div *ngIf="!loading && expenses.length > 0">
-    <div class="expense" *ngFor="let e of expenses">
-      <div class="left">
-        <div class="desc">
-          {{ e.description }}
+    <div
+      *ngFor="let e of expenses"
+      class="expense-row"
+      [class.mine]="isMyExpense(e)"
+      [class.other]="!isMyExpense(e)"
+    >
+      <div class="expense-card" (click)="openExpense(e)">
+        <!-- TOP -->
+        <div class="top">
+          <div>
+            <div class="title">
+              {{ e.description }}
+            </div>
+
+            <div class="subtitle">
+              {{
+                isMyExpense(e) ? "You requested" : e.payerName + " requested"
+              }}
+            </div>
+          </div>
+
+          <div class="amount">₹{{ getMyAmount(e) || e.amount }}</div>
         </div>
 
-        <div class="meta">Paid by {{ e.paidBy }}</div>
-      </div>
+        <!-- BOTTOM -->
+        <div class="bottom">
+          <div class="time">
+            {{ e.date | date: "MMM d, h:mm a" }}
+          </div>
 
-      <div class="right">₹{{ e.amount }}</div>
+          <!-- <button
+            *ngIf="shouldShowPay(e)"
+            class="pay-btn"
+            (click)="payExpense($event, e)"
+          >
+            Pay
+          </button> -->
+
+          <div *ngIf="isMyExpense(e)" class="you-tag">You paid</div>
+        </div>
+      </div>
     </div>
+  </div>
+  <!-- <div class="pagination">
+    <button *ngIf="hasMore" (click)="loadMore()">Load More</button>
+  </div> -->
+  <div class="pagination">
+    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 0">
+      ‹
+    </button>
+
+    <button
+      *ngFor="let p of pages"
+      (click)="goToPage(p)"
+      [class.active]="p === currentPage"
+    >
+      {{ p + 1 }}
+    </button>
+
+    <button
+      (click)="goToPage(currentPage + 1)"
+      [disabled]="currentPage === totalPages - 1"
+    >
+      ›
+    </button>
   </div>
 </div>

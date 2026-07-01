@@ -1,0 +1,69 @@
+<div class="overlay" *ngIf="visible">
+  <div class="modal">
+    <!-- HEADER -->
+    <div class="header">
+      <div>
+        <h2>Add Expense</h2>
+        <p>Split expenses with your group</p>
+      </div>
+
+      <button class="close-btn" (click)="close()">✕</button>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="field">
+      <label>Description</label>
+      <input
+        type="text"
+        placeholder="Dinner, Trip, Rent..."
+        [(ngModel)]="description"
+      />
+    </div>
+
+    <!-- AMOUNT -->
+    <div class="field">
+      <label>Amount</label>
+      <input type="number" placeholder="0.00" [(ngModel)]="amount" />
+    </div>
+
+    <!-- PAID BY -->
+    <div class="field">
+      <label>Paid By</label>
+
+      <select [(ngModel)]="paidBy">
+        <option value="">Select member</option>
+
+        <option *ngFor="let m of members" [value]="m.memberId">
+          {{ m.username }}
+        </option>
+      </select>
+    </div>
+
+    <!-- PARTICIPANTS -->
+    <div class="field">
+      <label>Split Between</label>
+
+      <div class="participants">
+        <div
+          class="participant"
+          *ngFor="let m of members"
+          [class.active]="participants.includes(m.memberId)"
+          (click)="toggleParticipant(m.memberId)"
+        >
+          <div class="avatar">
+            {{ m.username.charAt(0).toUpperCase() }}
+          </div>
+
+          <span>{{ m.username }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button class="cancel-btn" (click)="close()">Cancel</button>
+
+      <button class="submit-btn" (click)="submit()">Add Expense</button>
+    </div>
+  </div>
+</div>

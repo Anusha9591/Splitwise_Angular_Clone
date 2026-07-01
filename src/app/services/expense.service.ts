@@ -16,9 +16,21 @@ export class ExpenseService {
   }
 
   // ✅ GET EXPENSES
-  getExpenses(groupId: string) {
+  // getExpenses(groupId: string) {
+  //   return this.http.get(
+  //     `http://localhost:8080/api/v1/expense/group/${groupId}`,
+  //   );
+  // }
+  getExpenses(
+    groupId: string,
+    page: number,
+    size: number,
+    search: string = '',
+    sortBy: string = 'createdOn',
+    direction: string = 'desc',
+  ) {
     return this.http.get(
-      `http://localhost:8080/api/v1/expense/group/${groupId}`,
+      `${this.baseUrl}/group/${groupId}?page=${page}&size=${size}&search=${search}&sortBy=${sortBy}&direction=${direction}`,
     );
   }
 
@@ -27,5 +39,9 @@ export class ExpenseService {
       `http://localhost:8080/api/v1/expense/delete/${expenseId}`,
       { responseType: 'text' },
     );
+  }
+
+  getExpense(expenseId: string) {
+    return this.http.get(`http://localhost:8080/api/v1/expense/${expenseId}`);
   }
 }

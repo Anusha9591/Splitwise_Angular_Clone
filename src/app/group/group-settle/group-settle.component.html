@@ -1,0 +1,54 @@
+<div class="settle-page">
+  <!-- LOADING -->
+
+  <div *ngIf="loading" class="loading">Loading settlements...</div>
+
+  <!-- EMPTY -->
+
+  <div *ngIf="!loading && balances.length === 0" class="empty">
+    You are all settled up 🎉
+  </div>
+
+  <!-- LIST -->
+
+  <div *ngIf="!loading && balances.length > 0">
+    <div
+      class="settle-card"
+      *ngFor="let b of balances"
+      [class.pay]="isYouOwe(b)"
+      [class.receive]="!isYouOwe(b)"
+    >
+      <div class="top">
+        <div class="avatar">
+          {{
+            isYouOwe(b)
+              ? (b.toUserName || "U").charAt(0)
+              : (b.fromUserName || "U").charAt(0)
+          }}
+        </div>
+
+        <div class="content">
+          <div class="title">
+            <ng-container *ngIf="isYouOwe(b)">
+              You owe
+              <span class="name">{{ b.toUserName }}</span>
+            </ng-container>
+
+            <ng-container *ngIf="!isYouOwe(b)">
+              <span class="name">{{ b.fromUserName }}</span>
+              owes you
+            </ng-container>
+          </div>
+
+          <div class="amount">₹{{ b.amount | number: "1.2-2" }}</div>
+        </div>
+      </div>
+
+      <!-- BUTTON -->
+
+      <button *ngIf="isYouOwe(b)" class="settle-btn" (click)="settle(b)">
+        {{ settlingId === b.id ? "Processing..." : "Settle Up" }}
+      </button>
+    </div>
+  </div>
+</div>

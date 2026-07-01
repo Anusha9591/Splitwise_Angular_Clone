@@ -1,3 +1,4 @@
+import { UserService } from './../../services/user.service';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { GroupService } from '../../services/group.service';
@@ -14,14 +15,22 @@ export class SidebarComponent implements OnInit {
   showCreateBox = false;
   newGroupName = '';
   loading = false;
-
+  userName = '';
+  userEmail = '';
   constructor(
     private groupService: GroupService,
     private router: Router,
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {
     this.loadGroups();
+    this.userName = localStorage.getItem('username') || 'User';
+
+    this.userEmail = localStorage.getItem('email') || 'user@email.com';
+
+    console.log(localStorage.getItem('username'));
+    console.log(localStorage.getItem('email'));
   }
 
   loadGroups() {

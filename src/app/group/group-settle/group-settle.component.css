@@ -1,0 +1,115 @@
+.settle-page {
+  padding: 14px;
+}
+
+.loading,
+.empty {
+  text-align: center;
+  padding: 40px 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.settle-card {
+  background: white;
+
+  border-radius: 22px;
+
+  padding: 16px;
+
+  margin-bottom: 16px;
+
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+
+  background: #5cc5b3;
+
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  flex-shrink: 0;
+}
+
+.content {
+  flex: 1;
+}
+
+.title {
+  font-size: 14px;
+  color: #444;
+}
+
+.name {
+  font-weight: 700;
+  color: #111;
+}
+
+.amount {
+  margin-top: 4px;
+
+  font-size: 22px;
+  font-weight: 700;
+
+  color: #111;
+}
+
+.settle-btn {
+  margin-top: 16px;
+
+  width: 100%;
+
+  border: none;
+
+  background: #5cc5b3;
+
+  color: white;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.settle-btn:hover {
+  transform: scale(1.02);
+}
+
+.pay {
+  border-left: 5px solid #ff6b6b;
+}
+
+.receive {
+  border-left: 5px solid #5cc5b3;
+}
+
+.pay .amount {
+  color: #e74c3c;
+}
+
+.receive .amount {
+  color: #27ae60;
+}

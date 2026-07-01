@@ -1,0 +1,95 @@
+<div class="expense-detail-page">
+  <!-- HEADER -->
+  <div class="topbar">
+    <button class="icon-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <div class="title-section">
+      <div class="title">
+        {{ expense?.description || "Expense" }}
+      </div>
+
+      <div class="subtitle">Paid by {{ expense?.payerName || "-" }}</div>
+    </div>
+
+    <button class="delete-btn" (click)="deleteExpense()">
+      <mat-icon *ngIf="!deleting">delete</mat-icon>
+
+      <div *ngIf="deleting" class="loader"></div>
+    </button>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading" *ngIf="loading">Loading expense...</div>
+
+  <!-- CONTENT -->
+  <div *ngIf="!loading && expense">
+    <!-- AMOUNT CARD -->
+    <div class="amount-card">
+      <div class="label">Total Expense</div>
+
+      <div class="amount">₹{{ expense?.amount || 0 }}</div>
+
+      <div class="split-chip">
+        {{
+          expense?.splitType === "EQUAL"
+            ? "Split equally"
+            : expense?.splitType === "EXACT"
+              ? "Unequal split"
+              : "Percentage split"
+        }}
+      </div>
+    </div>
+
+    <!-- STATUS -->
+    <!-- <div class="status-card">
+      <div class="status-top">
+        <span>Payment Status</span>
+
+        <span>{{ expense?.owers?.length || 0 }} Members</span>
+      </div>
+
+      <div class="progress-bar">
+        <div
+          class="progress-fill"
+          [style.width.%]="(getPaidCount() / expense?.owers?.length) * 100"
+        ></div>
+      </div>
+
+      <div class="progress-text">
+        {{ getPaidCount() }} of
+        {{ expense?.owers?.length || 0 }}
+        settled
+      </div>
+    </div> -->
+
+    <!-- SPLIT DETAILS -->
+    <div class="section-title">Split Details</div>
+
+    <div class="users-card">
+      <div class="split-user" *ngFor="let o of expense?.owers">
+        <div class="left">
+          <div class="avatar">
+            {{ o.username?.charAt(0) | uppercase }}
+          </div>
+
+          <div>
+            <div class="name">
+              {{ o.username }}
+            </div>
+
+            <!-- <div
+              class="status"
+              [ngClass]="isPaid(o.userId) ? 'paid' : 'pending'"
+            >
+              {{ isPaid(o.userId) ? "Paid" : "Pending payment" }}
+            </div> -->
+          </div>
+        </div>
+
+        <div class="right">₹{{ o.amount }}</div>
+      </div>
+    </div>
+  </div>
+</div>

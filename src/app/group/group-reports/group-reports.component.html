@@ -1,0 +1,31 @@
+<div class="reports-page">
+  <div class="report-header">
+    <h2>Expense Reports</h2>
+
+    <div class="actions">
+      <button (click)="export('CSV')">Export CSV</button>
+
+      <button (click)="export('XLSX')">Export Excel</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading reports...</div>
+
+  <div *ngIf="!loading">
+    <div class="report-card" *ngFor="let r of reports">
+      <div class="expense-name">
+        {{ r.expenseName }}
+      </div>
+
+      <div class="owner">Paid by {{ r.expenseOwner }}</div>
+
+      <div class="contributors">
+        <span class="chip" *ngFor="let c of r.expenseContributors">
+          {{ c }}
+        </span>
+      </div>
+
+      <div class="amount">₹{{ r.totalExpenseAmount }}</div>
+    </div>
+  </div>
+</div>

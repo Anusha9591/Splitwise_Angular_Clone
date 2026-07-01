@@ -1,4 +1,4 @@
-.expense-section {
+/* .expense-section {
   margin-top: 15px;
 }
 
@@ -11,7 +11,7 @@
   cursor: pointer;
 }
 
-/* MODAL */
+
 .modal {
   position: fixed;
   top: 0;
@@ -32,7 +32,7 @@
   width: 350px;
 }
 
-/* INPUTS */
+
 .modal-content input,
 .modal-content select {
   width: 100%;
@@ -42,7 +42,7 @@
   border: 1px solid #ccc;
 }
 
-/* MEMBERS */
+
 .members {
   display: flex;
   flex-direction: column;
@@ -50,7 +50,7 @@
   margin: 10px 0;
 }
 
-/* ACTIONS */
+
 .actions {
   display: flex;
   justify-content: space-between;
@@ -65,4 +65,141 @@
 
 .cancel {
   background: #ccc;
+} */
+
+/* new */
+.expense-page {
+  max-width: 500px;
+  margin: auto;
+  padding: 16px;
+  background: #f6f7fb;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.back-btn {
+  border: none;
+  background: white;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.expense-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.desc-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  background: #e8f7f2;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #16a34a;
+}
+
+.desc-row input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 18px;
+}
+
+.amount-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.rupee {
+  font-size: 32px;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.amount-row input {
+  border: none;
+  outline: none;
+  font-size: 40px;
+  width: 100%;
+}
+
+.split-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 16px;
+  align-items: center;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: #16a34a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.member-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.member-chip {
+  background: white;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.save-btn {
+  width: 100%;
+  margin-top: 30px;
+  border: none;
+  background: #16a34a;
+  color: white;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.payer-dropdown {
+  border: none;
+  background: #f3f4f6;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  color: #16a34a;
+  font-weight: 600;
+}
+.error-text {
+  color: red;
+  font-size: 13px;
+  margin-top: 6px;
 }
